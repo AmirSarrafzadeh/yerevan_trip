@@ -854,7 +854,7 @@ sosSave:["Before you fly, save the phone numbers of your hotel, your embassy and
 noMap:["The map could not open. The plan still works.","نقشه باز نشد. برنامه سفر هنوز کار می‌کند.","Քարտեզը չբացվեց։ Ծրագիրը շարունակում է գործել։"]
 };
 const P={
- hotel:[["Hotel","هتل","Հյուրանոց"]],
+ hotel:[["Hotel","هتل","Հյուրանոց"],40.186786,44.519580,"40.186786,44.519580"],
  airport:[["Zvartnots Airport","فرودگاه زوارتنوتس","«Զվարթնոց» օդանավակայան"],40.1530,44.3980,"Zvartnots International Airport Yerevan"],
  market:[["Christmas market, by the Opera","بازار کریسمس، کنار اپرا","Սուրբծննդյան տոնավաճառ՝ Օպերայի մոտ"],40.1852,44.5157,"Freedom Square Yerevan"],
  chef:[["Smoking Chef","رستوران Smoking Chef","Smoking Chef ռեստորան"],40.1858023,44.5077858,"Smoking Chef, 19 Martiros Saryan St, Yerevan"],
@@ -938,12 +938,6 @@ const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 const store={get(k){try{return localStorage.getItem("yerevan-"+k)}catch(e){return null}},set(k,v){try{localStorage.setItem("yerevan-"+k,v)}catch(e){}}};
 
-// The hotel is not in this public file. Open the page once with #hotel=lat,lon
-// and the pin is kept in that browser only.
-const hm=location.hash.match(/^#hotel=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/);
-if(hm){store.set("hotel",hm[1]+","+hm[2]);history.replaceState(null,"",location.pathname+location.search)}
-const hs=(hm?hm[1]+","+hm[2]:store.get("hotel")||"").split(",").map(Number);
-if(hs.length===2&&hs.every(Number.isFinite)&&Math.abs(hs[0])<=85&&Math.abs(hs[1])<=180)P.hotel.push(hs[0],hs[1],hs.join(","));
 const has=k=>P[k].length>1,pos=k=>P[k].slice(1,3);
 
 let li=0,day="all",map=null,layers={};
@@ -952,7 +946,7 @@ if(window.L){
   map=L.map("map",{minZoom:11,maxZoom:18}).setView([40.183,44.513],14);
   map.zoomControl.setPosition("bottomright");
   BASE.forEach((b,i)=>L.imageOverlay(b[0],b[1],{zIndex:i+1,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(map));
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:'&copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(map);
 }
 function mark(row){$$(".stop.on").forEach(s=>s.classList.remove("on"));row.classList.add("on")}
 function renderDays(){
