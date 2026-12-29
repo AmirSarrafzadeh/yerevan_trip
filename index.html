@@ -887,6 +887,8 @@ const P={
  vern:[["Vernissage craft market","بازار صنایع‌دستی ورنیساژ","«Վերնիսաժ» տոնավաճառ"],40.1758116,44.5183504,"Vernissage Market Yerevan"]
 };
 // [time, place, text, phone, own title]
+// Google place ids, so each link opens the exact place
+const GID={"chef": "ChIJYQAhDja9akARI4mHOaO7cNo", "vino": "ChIJ28fC-By9akAROjHkkM3j9n8", "garni": "ChIJ5QXeWyGuakARX9Y_lzOlJjM", "geghard": "ChIJGWIgka2uakARVpeIkObLA0A", "lavash": "ChIJS1gwY-O8akARrP1lURXqe_g", "cascade": "ChIJ95kEjCG9akARw1QLPYteFlQ", "tavern": "ChIJxbeX39-8akARY_JdiPy2TZo", "square": "ChIJkZZJKPq8akARdGwWJ9EU3is", "gum": "ChIJlUXtEF68akARaCo9LNhyNzE", "ararat": "ChIJuQ0u6VS8akARxvVtOviqNik", "mosque": "ChIJjZ70I_-8akARqOySLi3npGA", "vern": "ChIJkQo4cvq8akARp1wjKshRL7I"};
 const DAYS=[
 {id:"wed",color:"#9b1b3b",title:["Wednesday 30 December","چهارشنبه ۳۰ دسامبر","Չորեքշաբթի, 30 դեկտեմբերի"],sub:["Easy first day: nap, market, dinner.","روز اول آرام: استراحت، بازار، شام.","Հանգիստ առաջին օր՝ քուն, տոնավաճառ, ընթրիք։"],stops:[
  ["14:00","airport",["Land, get your bags and take a taxi to the hotel.","فرود، گرفتن چمدان‌ها و رفتن به هتل با تاکسی.","Վայրէջք, ուղեբեռի ստացում և տաքսիով ուղևորություն դեպի հյուրանոց։"],"",["Land in Yerevan","رسیدن به ایروان","Ժամանում Երևան"]],
@@ -980,7 +982,7 @@ function renderDays(){
       const row=el("li","stop"),body=el("div"),h=el("h3"),links=el("div","links");
       if(has(k)){
         const b=el("button","go",name);h.append(b);
-        const a=el("a","","Google Maps");a.href=P[k][4]||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(P[k][3]);a.target="_blank";a.rel="noopener";links.append(a);
+        const a=el("a","","Google Maps");a.href=P[k][4]||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(P[k][3])+(GID[k]?"&query_place_id="+GID[k]:"");a.target="_blank";a.rel="noopener";links.append(a);
         let m=null;
         if(map){
           const pop=el("div");pop.dir=dir;pop.append(el("b","",name),el("div","",(time?time+" · ":"")+t(text)));
