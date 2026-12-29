@@ -907,6 +907,7 @@ const DAYS=[
  ["08:30","hotel",["Breakfast and Armenian coffee. Take a short walk if you have time.","صبحانه و قهوه ارمنی. اگر وقت دارید، کمی قدم بزنید.","Նախաճաշ և հայկական սուրճ։ Եթե ժամանակ ունեք, մի փոքր զբոսնեք։"],"",["Breakfast at the hotel","صبحانه در هتل","Նախաճաշ հյուրանոցում"]],
  ["10:00","airport",["Taxi to the airport. The flight should leave around 13:00, but check your ticket.","با تاکسی به فرودگاه بروید. پرواز باید حدود ساعت 13:00 باشد، ولی بلیت خود را نگاه کنید.","Տաքսիով՝ օդանավակայան։ Թռիչքը պետք է լինի մոտ 13:00-ին, բայց ստուգեք տոմսը։"],"",["Go to the airport","رفتن به فرودگاه","Մեկնում օդանավակայան"]]]},
 {id:"extra",color:"#5d5560",title:["Extra places","جاهای دیگر","Այլ վայրեր"],sub:["If you have more time. Check holiday hours first.","اگر وقت بیشتری دارید. اول ساعت کار روزهای تعطیل را بپرسید.","Եթե ավելի շատ ժամանակ ունեք։ Նախ ճշտեք տոնական օրերի ժամերը։"],stops:[
+ ["","hotel",["62 Teryan St, Yerevan 0009. Near Yeritasardakan metro station.","خیابان تریان، شماره ۶۲، ایروان. نزدیک ایستگاه مترو یریتاسارداکان.","Տերյան փողոց 62, Երևան 0009։ «Երիտասարդական» մետրոյի կայարանի մոտ։"],"",["My hotel","هتل من","Իմ հյուրանոցը"]],
  ["","gum",["Dried fruit, sweet sujukh and basturma. You can stop here on the way back from Garni.","میوه خشک، سوجوخ شیرین و باسترما. در راه برگشت از گارنی می‌توانید اینجا بایستید.","Չրեր, քաղցր սուջուխ և բաստուրմա։ Կարող եք կանգ առնել Գառնիից վերադառնալիս։"]],
  ["","ararat",["Brandy tour and tasting. Book ahead.","تور و چشیدن براندی. از قبل رزرو کنید.","Էքսկուրսիա և կոնյակի համտես։ Նախապես ամրագրեք։"],"+37410540000"],
  ["","mosque",["Persian-style mosque from the 1760s. Usual hours are 10:00–13:00 and 15:00–18:00.","مسجدی به سبک ایرانی از دهه ۱۷۶۰. ساعت کار معمول: 10:00 تا 13:00 و 15:00 تا 18:00.","Պարսկական ոճի մզկիթ՝ 1760-ականներից։ Սովորական ժամերը՝ 10:00–13:00 և 15:00–18:00։"]],
@@ -975,7 +976,7 @@ function renderDays(){
     const group=map?layers[d.id]=L.layerGroup():null;
     if(map&&d.id!=="extra")L.polyline(d.stops.filter(s=>has(s[1])).map(s=>pos(s[1])),{color:d.color,weight:3,dashArray:"4 8",opacity:.75}).addTo(group);
     d.stops.forEach((s,i)=>{
-      const [time,k,text,phone,own]=s,name=t(own||P[k][0]),n=d.id==="extra"?"abcd"[i]:String(i+1);
+      const [time,k,text,phone,own]=s,name=t(own||P[k][0]),n=d.id==="extra"?"Habcd"[i]:String(i+1);
       const row=el("li","stop"),body=el("div"),h=el("h3"),links=el("div","links");
       if(has(k)){
         const b=el("button","go",name);h.append(b);
