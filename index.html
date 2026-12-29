@@ -945,7 +945,8 @@ const t=a=>a[li];
 if(window.L){
   map=L.map("map",{minZoom:11,maxZoom:18}).setView([40.183,44.513],14);
   map.zoomControl.setPosition("bottomright");
-  BASE.forEach((b,i)=>L.imageOverlay(b[0],b[1],{zIndex:i+1,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(map));
+  map.createPane("saved").style.zIndex=150; // under the live tiles
+  BASE.forEach((b,i)=>L.imageOverlay(b[0],b[1],{pane:"saved",zIndex:i+1,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(map));
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(map);
 }
 function mark(row){$$(".stop.on").forEach(s=>s.classList.remove("on"));row.classList.add("on")}
