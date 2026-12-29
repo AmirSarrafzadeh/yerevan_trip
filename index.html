@@ -706,6 +706,11 @@ header p{margin:8px 0 0;font-size:1.1em;max-width:46ch}
 .plan{padding:20px 24px 40px;min-width:0}
 .jump{display:flex;flex-wrap:wrap;gap:2px 20px;margin-bottom:12px}
 .jump a{padding:6px 0}
+.hotel{background:var(--paper);border:2px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:18px}
+.hotel h2{font-size:1.25em;margin-bottom:4px}
+.hotel p{margin:2px 0}
+.hotel .hy{font-family:"Noto Sans Armenian",Sylfaen,sans-serif;font-weight:700}
+.hotel a{display:inline-block;margin-top:8px;padding:9px 16px;border-radius:8px;background:var(--thu);color:#fff;font-weight:700;text-decoration:none}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .tabs button{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 14px;min-height:44px;font-weight:700}
 .tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -782,6 +787,13 @@ bdi{unicode-bidi:isolate}
     <nav class="jump">
       <a href="#money" data-t="jMoney"></a><a href="#taxi" data-t="jTaxi"></a><a href="#sim" data-t="jSim"></a><a href="#emergency" data-t="jSos"></a>
     </nav>
+    <div class="hotel">
+      <h2 data-t="myHotel"></h2>
+      <p><bdi dir="ltr">62 Teryan St, Yerevan 0009</bdi></p>
+      <p lang="hy" class="hy">Տերյան փողոց 62, Երևան 0009</p>
+      <p class="note" data-t="driver"></p>
+      <a href="https://maps.app.goo.gl/4AKd7Ev3Gwm4f7UK9" target="_blank" rel="noopener" data-t="openHotel"></a>
+    </div>
     <div class="tabs" role="group" data-label="choose">
       <button data-day="all" data-t="all"></button><button data-day="wed" data-t="tWed"></button><button data-day="thu" data-t="tThu"></button><button data-day="fri" data-t="tFri"></button><button data-day="extra" data-t="tExtra"></button>
     </div>
@@ -851,10 +863,13 @@ sos:["Emergency numbers","شماره‌های اضطراری","Արտակարգ 
 s112:["Any emergency","هر وضعیت اضطراری","Ցանկացած արտակարգ դեպք"],s103:["Ambulance","آمبولانس","Շտապօգնություն"],s102:["Police","پلیس","Ոստիկանություն"],s101:["Fire","آتش‌نشانی","Հրշեջ ծառայություն"],s104:["Gas leak","نشت گاز","Գազի արտահոսք"],
 sosNote:["911 also works for any emergency. Say where you are first, then what happened.","شماره 911 هم برای هر وضعیت اضطراری کار می‌کند. اول بگویید کجا هستید، بعد بگویید چه شده است.","911-ը նույնպես գործում է ցանկացած արտակարգ դեպքում։ Նախ ասեք, թե որտեղ եք, ապա՝ ինչ է պատահել։"],
 sosSave:["Before you fly, save the phone numbers of your hotel, your embassy and your travel insurance.","قبل از پرواز، شماره تلفن هتل، سفارت و بیمه مسافرتی خود را ذخیره کنید.","Թռիչքից առաջ պահեք ձեր հյուրանոցի, դեսպանատան և ճամփորդական ապահովագրության հեռախոսահամարները։"],
+myHotel:["My hotel","هتل من","Իմ հյուրանոցը"],
+driver:["Show the Armenian address to a taxi driver.","آدرس ارمنی را به راننده تاکسی نشان دهید.","Հասցեն ցույց տվեք տաքսու վարորդին։"],
+openHotel:["Open in Google Maps","باز کردن در Google Maps","Բացել Google Maps-ում"],
 noMap:["The map could not open. The plan still works.","نقشه باز نشد. برنامه سفر هنوز کار می‌کند.","Քարտեզը չբացվեց։ Ծրագիրը շարունակում է գործել։"]
 };
 const P={
- hotel:[["Hotel","هتل","Հյուրանոց"],40.186786,44.519580,"40.186786,44.519580"],
+ hotel:[["Hotel","هتل","Հյուրանոց"],40.186786,44.519580,"62 Teryan St, Yerevan","https://maps.app.goo.gl/4AKd7Ev3Gwm4f7UK9"],
  airport:[["Zvartnots Airport","فرودگاه زوارتنوتس","«Զվարթնոց» օդանավակայան"],40.1530,44.3980,"Zvartnots International Airport Yerevan"],
  market:[["Christmas market, by the Opera","بازار کریسمس، کنار اپرا","Սուրբծննդյան տոնավաճառ՝ Օպերայի մոտ"],40.1852,44.5157,"Freedom Square Yerevan"],
  chef:[["Smoking Chef","رستوران Smoking Chef","Smoking Chef ռեստորան"],40.1858023,44.5077858,"Smoking Chef, 19 Martiros Saryan St, Yerevan"],
@@ -964,7 +979,7 @@ function renderDays(){
       const row=el("li","stop"),body=el("div"),h=el("h3"),links=el("div","links");
       if(has(k)){
         const b=el("button","go",name);h.append(b);
-        const a=el("a","","Google Maps");a.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(P[k][3]);a.target="_blank";a.rel="noopener";links.append(a);
+        const a=el("a","","Google Maps");a.href=P[k][4]||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(P[k][3]);a.target="_blank";a.rel="noopener";links.append(a);
         let m=null;
         if(map){
           const pop=el("div");pop.dir=dir;pop.append(el("b","",name),el("div","",(time?time+" · ":"")+t(text)));
